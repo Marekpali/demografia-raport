@@ -1,9 +1,9 @@
 # Od integracji społecznej do społeczeństwa algorytmicznego · From Social Integration to Algorithmic Society
 
-Raport badawczy o dzietności, więziach i polityce rodzinnej w 13 państwach, 1950–2026 (wersja v13, 11 grudnia 2026 r.).
-A research report on fertility, social ties and family policy in 13 countries, 1950–2026 (version v13, 11 December 2026).
+Raport badawczy o dzietności, więziach i polityce rodzinnej w 13 państwach, 1950–2026 (wersja v13.1, 11 grudnia 2026 r.).
+A research report on fertility, social ties and family policy in 13 countries, 1950–2026 (version v13.1, 11 December 2026).
 
-**Opracowanie / Prepared by:** Marek Palichleb, przy współpracy z AI / in collaboration with AI.
+**Opracowanie / Prepared by:** Marek Palichleb, z wykorzystaniem AI / with the use of AI.
 
 ## Zawartość / Contents
 
