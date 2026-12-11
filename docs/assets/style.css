@@ -29,3 +29,9 @@ figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
 footer{max-width:1180px;margin:0 auto;padding:18px 20px 40px;color:var(--muted);font-size:.85rem}
 @media (max-width:900px){.layout{grid-template-columns:1fr}aside.toc{position:static;max-height:none}}
 @media print{aside.toc,nav.top{display:none}.layout{display:block}header.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.term{border-bottom:1px dotted #2f6fb0;cursor:help;text-decoration:none;position:relative;background:#eef4fb;color:#173e6b;border-radius:4px;padding:0 4px;font-size:.92em}
+a.term{cursor:pointer;color:#1c5fa8}
+.term:hover::after,.term:focus::after{content:attr(data-def);position:absolute;left:0;top:1.7em;z-index:20;width:min(300px,78vw);background:#173e6b;color:#fff;padding:8px 10px;border-radius:8px;font-size:.84rem;line-height:1.45;font-weight:400;white-space:normal;box-shadow:0 4px 14px rgba(23,62,107,.25)}
+.term:focus{outline:2px solid #7fb0e0;outline-offset:1px}
+@media (max-width:640px){.term:hover::after,.term:focus::after{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;font-size:.9rem}}
+
