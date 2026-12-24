@@ -1,7 +1,7 @@
 # Od integracji społecznej do społeczeństwa algorytmicznego · From Social Integration to Algorithmic Society
 
-Raport badawczy o dzietności, więziach i polityce rodzinnej: Polska na tle wybranych państw, 1950–2026 (wersja v13.14, 22 grudnia 2026 r.). Pogłębiona analiza obejmuje sześć państw; szersze zestawienie TFR — 14.
-A research report on fertility, social ties and family policy: Poland compared with selected countries, 1950–2026 (version v13.14, 22 December 2026). The in-depth analysis covers six countries; the wider TFR comparison covers 14.
+Raport badawczy o dzietności, więziach i polityce rodzinnej: Polska na tle wybranych państw, 1950–2026 (wersja v13.15, 24 grudnia 2026 r.). Pogłębiona analiza obejmuje sześć państw; szersze zestawienie TFR — 14.
+A research report on fertility, social ties and family policy: Poland compared with selected countries, 1950–2026 (version v13.15, 24 December 2026). The in-depth analysis covers six countries; the wider TFR comparison covers 14.
 
 **Opracowanie / Prepared by:** Marek Palichleb, z wykorzystaniem AI / with the use of AI.
 
