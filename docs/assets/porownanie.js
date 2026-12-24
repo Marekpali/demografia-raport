@@ -2,6 +2,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   "use strict";
   const place = document.getElementById("porownanie");
+  const spendingPlace = document.getElementById("wydatki");
   const data = JSON.parse(document.getElementById("porownanie-dane").textContent);
   const text = data.teksty;
   const make = (tag, content, className) => {
@@ -61,11 +62,12 @@ document.addEventListener("DOMContentLoaded", function () {
     return td;
   }
 
-  function table(countries) {
+  // Tabela: nazwy w pierwszej kolumnie, kraje w kolejnych; cells(kraj, numer wiersza) zwraca komórkę.
+  function table(countries, rows, label, cells) {
     const wrapper = make("div", "", "tabela");
     wrapper.tabIndex = 0;
     wrapper.setAttribute("role", "region");
-    wrapper.setAttribute("aria-label", text.tabela);
+    wrapper.setAttribute("aria-label", label);
     const grid = make("table");
     const head = grid.createTHead().insertRow();
     [text.wskaznik, ...countries.map((c) => c.nazwa)].forEach((name) => {
@@ -74,14 +76,38 @@ document.addEventListener("DOMContentLoaded", function () {
       head.append(th);
     });
     const body = grid.createTBody();
-    data.wskazniki.forEach((name, index) => {
+    rows.forEach((name, index) => {
       const row = body.insertRow();
       const th = make("th", name);
       th.scope = "row";
-      row.append(th, ...countries.map((c) => cell(c.wartosci[index])));
+      row.append(th, ...countries.map((c) => cells(c, index)));
     });
     wrapper.append(grid);
     return wrapper;
+  }
+
+  function spending(countries) {
+    const source = data.wydatki;
+    const missing = countries.filter((c) => !source.kraje[c.kod]).map((c) => c.nazwa);
+    const parts = [make("p", text.wydatkiWybor)];
+    if (countries.length) {
+      parts.push(table(countries, source.wskazniki, text.wydatki, (c, index) => {
+        const value = source.kraje[c.kod];
+        const td = make("td");
+        td.append(make("strong", value ? value[index] : "—"));
+        return td;
+      }));
+    }
+    if (missing.length) parts.push(make("p", text.wydatkiBrak + " " + missing.join(", ") + ".", "uwaga"));
+    const average = make("section", "", "srednia-ue");
+    const list = make("dl");
+    average.append(make("h3", text.ue), list);
+    source.wskazniki.forEach((name, index) => {
+      const item = make("div");
+      item.append(make("dt", name), make("dd", source.ue[index]));
+      list.append(item);
+    });
+    spendingPlace.replaceChildren(...parts, average);
   }
 
   function render(announce) {
@@ -89,9 +115,10 @@ document.addEventListener("DOMContentLoaded", function () {
     selects.forEach((select) => Array.from(select.options).forEach((option) => {
       option.disabled = option.value !== "" && option.value !== select.value && codes.includes(option.value);
     }));
-    const countries = codes.map((code) => data.kraje[code]);
+    const countries = codes.map((code) => ({ kod: code, ...data.kraje[code] }));
+    spending(countries);
     if (countries.length < 2) result.replaceChildren(make("p", text.malo));
-    else result.replaceChildren(chart(countries), table(countries), make("p", text.uwaga, "uwaga"));
+    else result.replaceChildren(chart(countries), table(countries, data.wskazniki, text.tabela, (c, index) => cell(c.wartosci[index])), make("p", text.uwaga, "uwaga"));
     if (announce) status.textContent = countries.length < 2 ? text.malo : text.tabela + ": " + countries.map((c) => c.nazwa).join(", ");
   }
 

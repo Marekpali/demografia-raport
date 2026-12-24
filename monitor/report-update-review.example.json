@@ -1,0 +1,90 @@
+{
+  "conclusions": {
+    "Ustalenia i trendy": {
+      "reason": "UZUPEŁNIJ",
+      "status": "unchanged"
+    },
+    "Hipotezy": {
+      "reason": "UZUPEŁNIJ",
+      "status": "unchanged"
+    },
+    "Ograniczenia": {
+      "reason": "UZUPEŁNIJ",
+      "status": "unchanged"
+    },
+    "Propozycje dla Polski": {
+      "reason": "UZUPEŁNIJ",
+      "status": "unchanged"
+    }
+  },
+  "pages": {
+    "docs/pl/index.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/pl/raport.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/pl/synteza.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/pl/streszczenie.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/pl/dane.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/pl/atlas.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/en/index.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/en/report.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/en/overview.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/en/summary.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/en/figures.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/en/atlas.html": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    }
+  },
+  "sources": [
+    {
+      "reference": "",
+      "url": "",
+      "value": "",
+      "publisher": "",
+      "period": "",
+      "metric": ""
+    }
+  ],
+  "assets": {
+    "docs/pobierz/": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    },
+    "docs/figures/": {
+      "reason": "UZUPEŁNIJ",
+      "status": "no-impact"
+    }
+  }
+}

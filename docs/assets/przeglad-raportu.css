@@ -58,5 +58,11 @@ body.profil { background: #f7f9fb; }
 .profil .tabela tbody th { min-width: 130px; }
 .profil .uwaga { color: var(--muted); font-size: .88rem; }
 .profil .kraj table { margin-top: 3px; }
+.profil .srednia-ue { margin: 18px 0; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.profil .srednia-ue h3 { margin: 0 0 10px; font-size: 1rem; }
+.profil .srednia-ue dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(170px,100%),1fr)); gap: 12px 20px; }
+.profil .srednia-ue div { display: flex; flex-direction: column; justify-content: space-between; }
+.profil .srednia-ue dt { color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.profil .srednia-ue dd { margin: 2px 0 0; color: var(--ink); font-weight: 650; }
 @media print { .profil .porownaj, .profil .wybor-kraju, .profil .skroty, .profil .toc-panel { display: none; } .profil .explorer, .profil.synteza .tekst { border: 0; padding: 0; } .profil.synteza .layout { display: block; } }
 .profil .tekst > h2:first-child { margin-top: 0; }

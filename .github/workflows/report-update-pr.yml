@@ -1,0 +1,54 @@
+name: Otwórz roboczy PR aktualizacji raportu
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Gałąź data-update/<identyfikator>"
+        required: true
+        type: string
+      approved_sha:
+        description: "Pełny SHA sprawdzonego pakietu zmian"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: report-update-pr
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Sprawdź zatwierdzony pakiet i przygotuj opis
+        env:
+          UPDATE_BRANCH: ${{ inputs.branch }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: node monitor/prepare-report-pr.mjs
+      - name: Otwórz jeden roboczy PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATE_BRANCH: ${{ inputs.branch }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$UPDATE_BRANCH" --jq .object.sha)
+          base=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          [[ "$head" == "$APPROVED_SHA" && "$base" == "$(git rev-parse origin/main)" ]]
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "$UPDATE_BRANCH" --base main --json url --jq '.[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "Istniejący PR: $existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          url=$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$UPDATE_BRANCH" --draft --title "Aktualizacja danych i materiałów raportu" --body-file "$RUNNER_TEMP/report-update-pr.md")
+          echo "Roboczy PR: $url" >> "$GITHUB_STEP_SUMMARY"
