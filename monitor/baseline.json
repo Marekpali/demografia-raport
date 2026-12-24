@@ -1,10 +1,10 @@
 {
- "page_version": "v13.21",
+ "page_version": "v13.22",
  "series": [
   {
    "name": "Świadczenia społeczne ogółem",
    "unit": "% PKB",
-   "scope": "Polska, Szwecja, UE-27; ESSPROS",
+   "scope": "7 krajów raportu i UE-27; ESSPROS",
    "dataset": "spr_exp_func",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
    "filters": {
@@ -15,7 +15,12 @@
    },
    "geo": [
     "PL",
+    "FR",
+    "DE",
+    "CH",
     "SE",
+    "HU",
+    "IT",
     "EU27_2020"
    ],
    "values": {
@@ -24,8 +29,28 @@
       23.79,
       ""
      ],
+     "FR": [
+      31.79,
+      "p"
+     ],
+     "DE": [
+      29.62,
+      "p"
+     ],
+     "CH": [
+      26.47,
+      "p"
+     ],
      "SE": [
       27.1,
+      "p"
+     ],
+     "HU": [
+      16.61,
+      ""
+     ],
+     "IT": [
+      28.28,
       "p"
      ],
      "EU27_2020": [
@@ -38,8 +63,28 @@
       24.45,
       "e"
      ],
+     "FR": [
+      32.12,
+      "e"
+     ],
+     "DE": [
+      30.31,
+      "e"
+     ],
+     "CH": [
+      27.19,
+      "e"
+     ],
      "SE": [
       26.73,
+      "e"
+     ],
+     "HU": [
+      16.65,
+      "e"
+     ],
+     "IT": [
+      28.48,
       "e"
      ],
      "EU27_2020": [
@@ -52,7 +97,7 @@
   {
    "name": "Emerytury i renty (wszystkie rodzaje)",
    "unit": "% PKB",
-   "scope": "Polska, Szwecja, UE-27; ESSPROS",
+   "scope": "7 krajów raportu i UE-27; ESSPROS",
    "dataset": "spr_exp_pens",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_pens/default/table?lang=en",
    "filters": {
@@ -63,7 +108,12 @@
    },
    "geo": [
     "PL",
+    "FR",
+    "DE",
+    "CH",
     "SE",
+    "HU",
+    "IT",
     "EU27_2020"
    ],
    "values": {
@@ -72,8 +122,28 @@
       11.61,
       ""
      ],
+     "FR": [
+      14.98,
+      ""
+     ],
+     "DE": [
+      11.67,
+      "p"
+     ],
+     "CH": [
+      10.73,
+      "p"
+     ],
      "SE": [
       10.72,
+      ""
+     ],
+     "HU": [
+      7.04,
+      ""
+     ],
+     "IT": [
+      15.85,
       ""
      ],
      "EU27_2020": [
@@ -86,7 +156,7 @@
   {
    "name": "Udział świadczeń dla rodzin i dzieci",
    "unit": "% świadczeń społecznych",
-   "scope": "Polska, Szwecja, UE-27; ESSPROS",
+   "scope": "7 krajów raportu i UE-27; ESSPROS",
    "dataset": "spr_exp_func",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
    "filters": {
@@ -97,7 +167,12 @@
    },
    "geo": [
     "PL",
+    "FR",
+    "DE",
+    "CH",
     "SE",
+    "HU",
+    "IT",
     "EU27_2020"
    ],
    "values": {
@@ -106,8 +181,28 @@
       15.65,
       ""
      ],
+     "FR": [
+      7.02,
+      "p"
+     ],
+     "DE": [
+      11.96,
+      "p"
+     ],
+     "CH": [
+      5.8,
+      "p"
+     ],
      "SE": [
       9.95,
+      "p"
+     ],
+     "HU": [
+      10.16,
+      ""
+     ],
+     "IT": [
+      5.82,
       "p"
      ],
      "EU27_2020": [
@@ -122,8 +217,28 @@
       15.04,
       "e"
      ],
+     "FR": [
+      6.92,
+      "e"
+     ],
+     "DE": [
+      11.83,
+      "e"
+     ],
+     "CH": [
+      5.75,
+      "e"
+     ],
      "SE": [
       9.76,
+      "e"
+     ],
+     "HU": [
+      9.78,
+      "e"
+     ],
+     "IT": [
+      5.87,
       "e"
      ],
      "EU27_2020": [
@@ -137,7 +252,7 @@
   {
    "name": "Udział świadczeń dla bezrobotnych",
    "unit": "% świadczeń społecznych",
-   "scope": "Polska, Szwecja, UE-27; ESSPROS",
+   "scope": "7 krajów raportu i UE-27; ESSPROS",
    "dataset": "spr_exp_func",
    "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
    "filters": {
@@ -148,7 +263,12 @@
    },
    "geo": [
     "PL",
+    "FR",
+    "DE",
+    "CH",
     "SE",
+    "HU",
+    "IT",
     "EU27_2020"
    ],
    "values": {
@@ -157,8 +277,28 @@
       0.76,
       ""
      ],
+     "FR": [
+      5.5,
+      "p"
+     ],
+     "DE": [
+      3.5,
+      "p"
+     ],
+     "CH": [
+      2.87,
+      "p"
+     ],
      "SE": [
       2.83,
+      "p"
+     ],
+     "HU": [
+      1.74,
+      ""
+     ],
+     "IT": [
+      4.27,
       "p"
      ],
      "EU27_2020": [
@@ -173,8 +313,28 @@
       0.78,
       "e"
      ],
+     "FR": [
+      5.35,
+      "e"
+     ],
+     "DE": [
+      3.46,
+      "e"
+     ],
+     "CH": [
+      3.12,
+      "e"
+     ],
      "SE": [
       2.74,
+      "e"
+     ],
+     "HU": [
+      1.77,
+      "e"
+     ],
+     "IT": [
+      4.35,
       "e"
      ],
      "EU27_2020": [
