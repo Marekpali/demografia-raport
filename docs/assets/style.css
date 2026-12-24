@@ -72,6 +72,23 @@ footer { max-width: 1240px; border-top: 1px solid var(--line); margin: 0 auto; p
 .term { border-bottom: 1px dotted var(--accent); cursor: help; text-decoration: none; position: relative; background: #edf3f9; color: #214e78; border-radius: 3px; padding: 0 3px; font-size: .92em; }
 a.term { cursor: pointer; color: var(--accent); }
 .term:hover::after, .term:focus::after { content: attr(data-def); position: absolute; left: 0; top: 1.7em; z-index: 20; width: min(300px,78vw); background: var(--ink); color: #fff; padding: 10px 12px; border-radius: 6px; font-size: .86rem; line-height: 1.45; font-weight: 400; white-space: normal; box-shadow: 0 4px 14px #173e6b29; }
+.wybor-kraju { display: none; }
+.js .wybor-kraju { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 1.4em 0; padding: 14px 18px; border: 1px solid #b7cde0; border-radius: 6px; background: var(--soft); }
+.wybor-kraju label { color: var(--ink); font-weight: 650; }
+.wybor-kraju select { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--accent); border-radius: 4px; padding: 8px 12px; min-width: 230px; min-height: 44px; }
+.wybor-kraju select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.js .kraj:not(.wybrany) { display: none; }
+.kraj h3 { font: 400 1.7rem/1.3 Georgia, "Times New Roman", serif; margin: 1.1em 0 .6em; }
+.kraj h4 { font-size: 1.05rem; }
+.wskazniki { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.wskaznik { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; }
+.wskaznik span { color: var(--muted); font-size: .85rem; line-height: 1.4; }
+.wskaznik strong { color: var(--ink); font-size: 1.65rem; font-weight: 600; line-height: 1.2; margin-top: auto; }
+.wskaznik em { margin-top: auto; color: var(--muted); }
+.wskaznik small { color: var(--muted); }
+.uwagi { margin: 1em 0; font-size: .92rem; }
+.uwagi summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 4px 0; }
+.tylko-czytnik { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; gap: 28px; }
   aside.toc { position: static; max-height: 230px; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 14px; }
@@ -87,6 +104,8 @@ a.term { cursor: pointer; color: var(--accent); }
   .cards { grid-template-columns: 1fr; padding: 0 20px; margin: 24px auto; }
   .layout { padding: 24px 20px 40px; }
   .badge { display: block; margin: 0 0 4px; }
+  .wskazniki { grid-template-columns: 1fr; }
+  .wybor-kraju select { width: 100%; }
   figure { padding: 8px; }
   footer { padding: 20px; }
   .term:hover::after, .term:focus::after { position: fixed; left: 12px; right: 12px; bottom: 12px; top: auto; width: auto; font-size: .9rem; }
