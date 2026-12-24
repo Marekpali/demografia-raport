@@ -1,0 +1,16 @@
+{
+  "esspros_geo": {
+    "CH": "Szwajcaria",
+    "DE": "Niemcy",
+    "FR": "Francja",
+    "HU": "Węgry",
+    "IT": "Włochy"
+  },
+  "manual": [
+    "Izrael — wcześniactwo, żywe urodzenia przed 37. tygodniem",
+    "Urugwaj — średni wiek matki przy pierwszym żywym urodzeniu",
+    "Urugwaj — udział urodzeń pozamałżeńskich",
+    "Urugwaj — wydatki publiczne na rodzinę według definicji OECD",
+    "Kanada, Chile, Izrael, Japonia, Korea Południowa, USA i Urugwaj — wydatki ochrony socjalnej według definicji ESSPROS"
+  ]
+}

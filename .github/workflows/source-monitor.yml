@@ -19,3 +19,4 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover monitor
       - run: python3 monitor/check_sources.py "$GITHUB_STEP_SUMMARY"
+      - run: python3 monitor/check_gaps.py "$GITHUB_STEP_SUMMARY"

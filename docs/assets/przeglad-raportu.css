@@ -1,0 +1,72 @@
+/* Oprawa stron „Dane w liczbach” i „Synteza dla czytelników” — projekt Ace, 24.12.2026. */
+body.profil { --reading-width: 1160px; background: #f7f9fb; line-height: 1.55; }
+.profil header.hero { padding: 9px max(16px,3vw) 0; background: linear-gradient(110deg,#fff 48%,#e6f0fa); }
+.profil header.hero h1 { margin: 3px 0 5px; font-size: clamp(1.85rem,3.8vw,3rem); }
+.profil header.hero p { margin: 0 0 10px; font-size: .94rem; }
+.profil nav.top a[aria-current] { text-decoration: underline; text-underline-offset: .35em; }
+.profil .layout { display: block; padding-top: 22px; }
+.profil main { max-width: none; }
+.profil .skroty { display: flex; gap: .45rem 1.4rem; flex-wrap: wrap; margin-bottom: 23px; font-size: .92rem; }
+.profil .skroty a { color: var(--ink); }
+.profil .explorer { padding: clamp(16px,3vw,34px); border: 1px solid var(--line); background: white; border-radius: 20px; }
+.profil .explorer h2 { margin: 0; border: 0; padding: 0; }
+.profil .wybor-kraju { padding: 0; margin: 14px 0 19px; background: transparent; border: 0; }
+.profil .wybor-kraju select { border-color: #9aafc4; border-radius: 9px; font-weight: 650; min-width: 0; width: min(100%, 290px); }
+.profil .kraj h3 { margin: 0 0 15px; font-size: clamp(2rem,4vw,3rem); color: var(--ink); }
+.profil .wskazniki { gap: 12px; margin-bottom: 22px; }
+.profil .wskaznik { min-height: 129px; padding: 15px 19px; border-radius: 12px; background: #fff; }
+.profil .wskaznik:first-child { background: linear-gradient(122deg,#ecf5fd,#f9fcff); border-color: #cbdced; }
+.profil .wskaznik strong { font-size: clamp(1.7rem,3.8vw,3rem); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.profil .wskaznik span { color: var(--ink); font-weight: 600; }
+.profil details.temat { margin: 0; padding: 0; border: 0; background: transparent; border-top: 1px solid var(--line); border-radius: 0; }
+.profil .temat summary { padding: 12px 0; font-weight: 650; color: var(--ink); }
+.profil .temat summary:hover { color: var(--accent); }
+.profil .temat summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.profil .tabela { overflow-x: auto; }
+.profil .tabela table { min-width: 510px; margin-top: 3px; }
+.profil .wykres { max-width: 720px; margin: 18px 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.profil .wykres figcaption { border: 0; padding: 0; margin-top: 0; color: var(--ink); font-weight: 650; margin-bottom: 12px; }
+.profil .slupki { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.profil .slupki li { display: grid; grid-template-columns: minmax(75px,145px) 1fr 3em; align-items: center; gap: 9px; font-size: .88rem; margin: 0; }
+.profil .tor { background: #edf2f7; border-radius: 3px; height: 12px; }
+.profil .slupek { display: block; height: 100%; background: #78a8d1; border-radius: 3px; }
+.profil .slupki li:first-child .slupek { background: #245c93; }
+.profil .slupki strong { text-align: right; }
+@media (max-width: 720px) {
+  .profil .wskazniki { grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); }
+  .profil .wskaznik { min-height: 100px; padding: 12px; }
+}
+.profil .porownaj { margin: 14px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: white; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 12px; }
+.profil .porownaj legend { font-weight: 650; color: var(--ink); }
+.profil .porownaj label, .profil .porownaj select { display: block; }
+.profil .porownaj select { width: 100%; margin-top: 5px; min-height: 44px; padding: 6px; border: 1px solid #9aafc4; border-radius: 8px; background: white; color: var(--ink); font: inherit; }
+.profil .tabela td small { display: block; }
+
+.profil.synteza .layout { display:grid; grid-template-columns: minmax(0, 1fr) 235px; gap:28px; align-items:start; }
+.profil.synteza .toc-panel { grid-column:2; grid-row:1; position:sticky; top:15px; max-height:calc(100vh - 30px); overflow:auto; background:#fff; border:1px solid var(--line); padding:14px; border-radius:12px; }
+.profil.synteza .toc-panel summary { font-weight:650; color:var(--ink); cursor:pointer; }
+.profil.synteza .toc-panel ul { margin:.6em 0; padding-left:1.2em; font-size:.85rem; }
+.profil.synteza main { grid-column:1; grid-row:1; }
+.profil.synteza .tekst { padding:clamp(16px,3vw,34px); border:1px solid var(--line); border-radius:20px; background:white; }
+.profil.synteza .tekst > p,.profil.synteza .tekst > ul,.profil.synteza .tekst > ol { max-width:76ch; }
+.profil.synteza figure { background:#f7f9fb; border:1px solid var(--line); border-radius:12px; padding:12px; margin:22px 0; }
+.profil.synteza figure img { display:block; width:100%; height:auto; background:white; }
+.profil.synteza .skroty { margin: 0 0 17px; }
+@media(max-width:850px) {
+  .profil.synteza .layout { display:flex; flex-direction:column; gap:16px; }
+  .profil.synteza .toc-panel { position:static; width:100%; max-height:16rem; }
+  .profil.synteza main { width:100%; }
+}
+.profil header.hero .badge { margin-bottom: 0; }
+.profil header.hero nav.top { padding: 8px 0; gap: 5px 16px; }
+.profil header.hero nav.top a:last-child { margin-left: 0; }
+.profil .kontakt { margin: 26px 0 0; padding: 17px 20px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.profil .kontakt h2 { margin: 0 0 6px; border: 0; padding: 0; }
+.profil .kontakt p { margin: 5px 0; }
+.profil .tabela:focus:not(:focus-visible) { outline: none; }
+.profil .tabela:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.profil .tabela tbody th { min-width: 130px; }
+.profil .uwaga { color: var(--muted); font-size: .88rem; }
+.profil .kraj table { margin-top: 3px; }
+@media print { .profil .porownaj, .profil .wybor-kraju, .profil .skroty, .profil .toc-panel { display: none; } .profil .explorer, .profil.synteza .tekst { border: 0; padding: 0; } .profil.synteza .layout { display: block; } }
+.profil .tekst > h2:first-child { margin-top: 0; }
