@@ -1,0 +1,155 @@
+{
+ "page_version": "v13.18",
+ "series": [
+  {
+   "name": "Świadczenia społeczne ogółem",
+   "unit": "% PKB",
+   "scope": "Polska, Szwecja, UE-27; ESSPROS",
+   "dataset": "spr_exp_func",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
+   "filters": {
+    "freq": "A",
+    "spdeps": "SPR",
+    "spfunc": "TOTAL",
+    "unit": "PC_GDP"
+   },
+   "geo": [
+    "PL",
+    "SE",
+    "EU27_2020"
+   ],
+   "values": {
+    "2024": {
+     "PL": [
+      23.79,
+      ""
+     ],
+     "SE": [
+      27.1,
+      "p"
+     ],
+     "EU27_2020": [
+      27.29,
+      "p"
+     ]
+    },
+    "2025": {
+     "PL": [
+      24.45,
+      "e"
+     ],
+     "SE": [
+      26.73,
+      "e"
+     ],
+     "EU27_2020": [
+      27.49,
+      "e"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Emerytury i renty (wszystkie rodzaje)",
+   "unit": "% PKB",
+   "scope": "Polska, Szwecja, UE-27; ESSPROS",
+   "dataset": "spr_exp_pens",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_pens/default/table?lang=en",
+   "filters": {
+    "freq": "A",
+    "spdepb": "TOTAL",
+    "spdepm": "TOTAL",
+    "unit": "PC_GDP"
+   },
+   "geo": [
+    "PL",
+    "SE",
+    "EU27_2020"
+   ],
+   "values": {
+    "2024": {
+     "PL": [
+      11.61,
+      ""
+     ],
+     "SE": [
+      10.72,
+      ""
+     ],
+     "EU27_2020": [
+      12.57,
+      "p"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Udział świadczeń dla rodzin i dzieci",
+   "unit": "% świadczeń społecznych",
+   "scope": "Polska, Szwecja, UE-27; ESSPROS",
+   "dataset": "spr_exp_func",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
+   "filters": {
+    "freq": "A",
+    "spdeps": "SPR",
+    "spfunc": "FAM",
+    "unit": "PC_BEN"
+   },
+   "geo": [
+    "PL",
+    "SE",
+    "EU27_2020"
+   ],
+   "values": {
+    "2024": {
+     "PL": [
+      15.65,
+      ""
+     ],
+     "SE": [
+      9.95,
+      "p"
+     ],
+     "EU27_2020": [
+      8.79,
+      "p"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Udział świadczeń dla bezrobotnych",
+   "unit": "% świadczeń społecznych",
+   "scope": "Polska, Szwecja, UE-27; ESSPROS",
+   "dataset": "spr_exp_func",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/spr_exp_func/default/table?lang=en",
+   "filters": {
+    "freq": "A",
+    "spdeps": "SPR",
+    "spfunc": "UNE",
+    "unit": "PC_BEN"
+   },
+   "geo": [
+    "PL",
+    "SE",
+    "EU27_2020"
+   ],
+   "values": {
+    "2024": {
+     "PL": [
+      0.76,
+      ""
+     ],
+     "SE": [
+      2.83,
+      "p"
+     ],
+     "EU27_2020": [
+      3.96,
+      "p"
+     ]
+    }
+   }
+  }
+ ]
+}

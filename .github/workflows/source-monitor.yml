@@ -1,0 +1,21 @@
+# Trial: monthly comparison of published values with the source. Read-only: no commits, branches or pull requests.
+name: Source monitor (trial)
+
+on:
+  schedule:
+    - cron: "0 6 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover monitor
+      - run: python3 monitor/check_sources.py "$GITHUB_STEP_SUMMARY"
