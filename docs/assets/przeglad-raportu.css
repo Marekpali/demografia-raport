@@ -1,10 +1,6 @@
 /* Oprawa stron „Dane w liczbach” i „Synteza dla czytelników” — projekt Ace, 24.12.2026. */
-body.profil { --reading-width: 1160px; background: #f7f9fb; line-height: 1.55; }
-.profil header.hero { padding: 9px max(16px,3vw) 0; background: linear-gradient(110deg,#fff 48%,#e6f0fa); }
-.profil header.hero h1 { margin: 3px 0 5px; font-size: clamp(1.85rem,3.8vw,3rem); }
-.profil header.hero p { margin: 0 0 10px; font-size: .94rem; }
-.profil nav.top a[aria-current] { text-decoration: underline; text-underline-offset: .35em; }
-.profil .layout { display: block; padding-top: 22px; }
+body.profil { background: #f7f9fb; }
+.profil .layout { line-height: 1.55; display: block; padding-top: 22px; }
 .profil main { max-width: none; }
 .profil .skroty { display: flex; gap: .45rem 1.4rem; flex-wrap: wrap; margin-bottom: 23px; font-size: .92rem; }
 .profil .skroty a { color: var(--ink); }
@@ -57,12 +53,6 @@ body.profil { --reading-width: 1160px; background: #f7f9fb; line-height: 1.55; }
   .profil.synteza .toc-panel { position:static; width:100%; max-height:16rem; }
   .profil.synteza main { width:100%; }
 }
-.profil header.hero .badge { margin-bottom: 0; }
-.profil header.hero nav.top { padding: 8px 0; gap: 5px 16px; }
-.profil header.hero nav.top a:last-child { margin-left: 0; }
-.profil .kontakt { margin: 26px 0 0; padding: 17px 20px; border: 1px solid var(--line); border-radius: 12px; background: white; }
-.profil .kontakt h2 { margin: 0 0 6px; border: 0; padding: 0; }
-.profil .kontakt p { margin: 5px 0; }
 .profil .tabela:focus:not(:focus-visible) { outline: none; }
 .profil .tabela:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .profil .tabela tbody th { min-width: 130px; }
