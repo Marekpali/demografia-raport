@@ -1,7 +1,8 @@
 """Monthly source check (trial): compares published Eurostat values with the current API. It only reports; it never changes files.
 
 Usage: python monitor/check_sources.py [report.md]
-Baseline: monitor/baseline.json (values shown on the "Dane w liczbach" / "Key figures" page). Standard library only."""
+Baseline: monitor/baseline.json. "values" are shown on the "Dane w liczbach" / "Key figures" page; "omitted" are known values
+left out on purpose, reported only when they change. Standard library only."""
 from __future__ import annotations
 
 import json
@@ -47,7 +48,8 @@ def parse(data: dict, filters: dict) -> dict[tuple[str, str], tuple[float, str]]
 def compare(series: dict, current: dict[tuple[str, str], tuple[float, str]]) -> list[tuple[str, str, str, str, str]]:
     """Differences as (year, geo, old, new, kind)."""
     show = lambda pair: f"{pair[0]} – {FLAGS.get(pair[1], pair[1])}"
-    rows, published = [], {(y, g): tuple(v) for y, geos in series["values"].items() for g, v in geos.items()}
+    flat = lambda part: {(y, g): tuple(v) for y, geos in series.get(part, {}).items() for g, v in geos.items()}
+    rows, published, omitted = [], flat("values"), flat("omitted")
     for key, old in published.items():
         new = current.get(key)
         if new is None:
@@ -57,7 +59,11 @@ def compare(series: dict, current: dict[tuple[str, str], tuple[float, str]]) -> 
         elif new[1] != old[1]:
             rows.append((*key, show(old), show(new), "zmiana statusu"))
     newest = max(series["values"])
-    rows += [(*key, "—", show(new), "nowy rok danych") for key, new in sorted(current.items()) if key[0] > newest]
+    for key, new in sorted(current.items()):
+        if key[0] > newest and key not in omitted:
+            rows.append((*key, "—", show(new), "nowy rok danych"))
+        elif key in omitted and new != omitted[key]:
+            rows.append((*key, f"pominięta: {show(omitted[key])}", show(new), "zmiana pominiętej wartości"))
     return rows
 
 
@@ -76,6 +82,8 @@ def report(baseline: dict, get=fetch) -> str:
             lines += ["| Rok | Obszar | Na stronie | W źródle | Rodzaj zmiany |", "|---|---|---|---|---|", *("| " + " | ".join(r) + " |" for r in rows), ""]
         else:
             lines += ["Bez zmian.", ""]
+        if series.get("omitted"):
+            lines += [f"Celowo pominięte na stronie: {', '.join(sorted(series['omitted']))} ({series['omitted_reason']}).", ""]
     return "\n".join(lines)
 
 

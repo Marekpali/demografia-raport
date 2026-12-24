@@ -26,6 +26,13 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(self.kinds(answer({"0": 1.1, "2": 2.0, "3": 2.5}, {"3": "e"})),
                          [("2024", "PL", "rewizja wartości"), ("2024", "SE", "zmiana statusu"), ("2025", "SE", "nowy rok danych")])
 
+    def test_omitted_value_is_silent_until_it_changes(self):
+        series = {**SERIES, "omitted": {"2025": {"SE": [2.5, "e"]}}, "omitted_reason": "szacunek"}
+        kinds = lambda value, flag: [r[4] for r in c.compare(series, c.parse(answer({"0": 1.0, "2": 2.0, "3": value}, {"2": "p", "3": flag}), FILTERS))]
+        self.assertEqual(kinds(2.5, "e"), [])
+        self.assertEqual(kinds(2.6, "e"), ["zmiana pominiętej wartości"])
+        self.assertEqual(kinds(2.5, ""), ["zmiana pominiętej wartości"])
+
     def test_missing_value_keeps_the_old_one(self):
         self.assertIn("zachowaj dotychczasową", self.kinds(answer({"2": 2.0}, {"2": "p"}))[0][2])
 

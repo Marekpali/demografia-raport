@@ -115,7 +115,24 @@
       "p"
      ]
     }
-   }
+   },
+   "omitted": {
+    "2025": {
+     "PL": [
+      15.04,
+      "e"
+     ],
+     "SE": [
+      9.76,
+      "e"
+     ],
+     "EU27_2020": [
+      8.68,
+      "e"
+     ]
+    }
+   },
+   "omitted_reason": "wczesne szacunki"
   },
   {
    "name": "Udział świadczeń dla bezrobotnych",
@@ -149,7 +166,24 @@
       "p"
      ]
     }
-   }
+   },
+   "omitted": {
+    "2025": {
+     "PL": [
+      0.78,
+      "e"
+     ],
+     "SE": [
+      2.74,
+      "e"
+     ],
+     "EU27_2020": [
+      3.91,
+      "e"
+     ]
+    }
+   },
+   "omitted_reason": "wczesne szacunki"
   }
  ]
 }
